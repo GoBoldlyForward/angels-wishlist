@@ -479,6 +479,13 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    sentry-rails (7.3.0)
+      railties (>= 5.2.0)
+      sentry-ruby (~> 7.3.0)
+    sentry-ruby (7.3.0)
+      bigdecimal
+      concurrent-ruby (~> 1.0, >= 1.0.2)
+      logger
     simple_form (5.4.1)
       actionpack (>= 7.0)
       activemodel (>= 7.0)
@@ -606,6 +613,8 @@ DEPENDENCIES
   rubocop-rails-omakase
   ruby-vips (~> 2.0)
   selenium-webdriver
+  sentry-rails
+  sentry-ruby
   simple_form
   solid_cable
   solid_cache

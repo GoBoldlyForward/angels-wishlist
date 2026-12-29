@@ -118,6 +118,7 @@ Every key the app reads comes from the environment. Locally they go in `.env`, c
 | `SMTP_ADDRESS`, `SMTP_USERNAME`, `SMTP_PASSWORD` | sending mail | The mail provider. `SMTP_PORT` defaults to 587 | Production skips and logs every message, password resets included |
 | `MAIL_FROM` | sending mail | The default sender, such as `Wish List <wishlist@example.org>`. A chapter with its own verified address sends as that instead | Mail comes from `wishlist@example.org` |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | uploads | Active Storage on S3, for catalog photos and logos. `AWS_REGION` defaults to `us-east-1` and `AWS_BUCKET` to `angels-wishlist`, with the environment name appended | Catalog items show their bundled photos, and uploading a photo or logo fails |
+| `SENTRY_DSN` | error reporting | The app's Sentry project | Errors are only in the Heroku logs |
 | `CAREGIVER_HELP_PHONE` | optional | The number caregivers are told to call for help with their lists | The help panel says to call their coordinator, with no number |
 | `PINPOINT_EMBED_URL` | optional | The Pinpoint feedback widget | No widget |
 | `CORS_ORIGINS` | optional | Comma-separated origins allowed to call `/api` | None |

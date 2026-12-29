@@ -125,6 +125,7 @@ GEM
       racc
     breadcrumbs_on_rails (4.1.0)
       railties (>= 5.0)
+    browser (6.2.0)
     builder (3.3.0)
     bullet (8.3.1)
       activesupport (>= 3.0.0)
@@ -184,6 +185,10 @@ GEM
     ffi (1.17.4-arm64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
+    field_test (1.0.0)
+      activerecord (>= 7.2)
+      browser (>= 2)
+      railties (>= 7.2)
     friendly_id (5.7.0)
       activerecord (>= 4.0.0)
     fugit (1.14.0)
@@ -584,6 +589,7 @@ DEPENDENCIES
   devise
   dotenv-rails
   faker
+  field_test
   friendly_id (~> 5.7.0)
   geocoder (~> 1.8, >= 1.8.2)
   holidays

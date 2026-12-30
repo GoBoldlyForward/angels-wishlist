@@ -6,6 +6,10 @@ Rails.application.routes.draw do
 
   resource :current_organization, only: :update
 
+  authenticate :user, ->(user) { user.admin? } do
+    mount FieldTest::Engine, at: "/admin/field_test"
+  end
+
   draw :admin
   draw :caregiver
   draw :public

@@ -100,6 +100,9 @@ gem "pagy"
 # Visit and event tracking
 gem "ahoy_matey"
 
+# A/B tests
+gem "field_test"
+
 # Attachments
 gem "active_storage_validations", "~> 4.1"
 gem "aws-sdk-s3", require: false

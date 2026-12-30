@@ -47,6 +47,11 @@ class ApplicationController < ActionController::Base
     @current_event ||= current_chapter && Event.where(organization: current_chapter).current
   end
 
+  # A visitor's variant moves to their account at sign-in; both ids join to ahoy_visits.
+  def field_test_participant
+    [ ahoy.user, ahoy.visitor_token ]
+  end
+
   def layout_for_devise
     devise_controller? ? "account" : "application"
   end

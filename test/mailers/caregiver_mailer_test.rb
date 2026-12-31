@@ -5,7 +5,8 @@ require "test_helper"
 class CaregiverMailerTest < ActionMailer::TestCase
   test "the payout reminder says what is missing, where to give it, and by when" do
     chapter = build_organization(name: "Nashville Angels", mail_from: "Nashville Angels <wishlist@nashvilleangels.example>")
-    event = build_event(organization: chapter, name: "Christmas 2026", closes_at: Time.zone.local(2026, 12, 8, 12))
+    event = build_event(organization: chapter, name: "Christmas 2026",
+                        opened_at: Time.zone.local(2026, 11, 3), closes_at: Time.zone.local(2026, 12, 8, 12))
     household = build_household(organization: chapter, payout_method: "none", stripe_account_id: nil)
     enrollment = Enrollment.create!(household: household, event: event, submitted_at: Time.current)
 

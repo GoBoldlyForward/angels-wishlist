@@ -71,10 +71,11 @@ module Caregiver
 
       follow_redirect!
       assert_select "h1", "2 lists are in."
+      closing, payout = [ @event.closes_at, @event.payout_at ].map { |time| time.strftime("%B %-d") }
       assert_select ".flow-step", 3
-      assert_select ".flow-step b", "Now to #{@event.closes_at.strftime("%B %-d")}"
-      assert_select ".flow-step b", @event.payout_at.strftime("%B %-d")
-      assert_no_match(/text|receipt|January|Prototype/i, css_select("main").text)
+      assert_select ".flow-step b", "Now to #{closing}"
+      assert_select ".flow-step b", payout
+      assert_no_match(/text|receipt|January|Prototype/i, css_select("main").text.remove(closing, payout))
     end
 
     test "submitting twice changes nothing" do

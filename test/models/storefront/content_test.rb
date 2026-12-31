@@ -11,7 +11,7 @@ module Storefront
     ].freeze
 
     setup do
-      @event = build_event(closes_at: Time.zone.local(2027, 1, 9, 23))
+      @event = build_event(opened_at: Time.zone.local(2026, 11, 3), closes_at: Time.zone.local(2027, 1, 9, 23))
       @content = Content.new(chapter: @event.organization, event: @event)
     end
 
